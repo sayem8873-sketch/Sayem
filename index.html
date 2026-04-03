@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Saba ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab); background-size: 400% 400%; animation: gradient 15s ease infinite; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'Arial', sans-serif; overflow: hidden; position: relative; padding: 20px; }
+        @keyframes gradient { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+        .name-glow { font-size: 2.8rem; color: white; text-shadow: 0 0 10px #fff, 0 0 20px #ff0055; margin-bottom: 20px; text-align: center; }
+        h1 { color: white; text-align: center; font-size: 1.6rem; margin-bottom: 40px; }
+        .buttons-container { display: flex; gap: 20px; justify-content: center; align-items: center; width: 100%; position: relative; min-height: 100px; }
+        button { padding: 15px 35px; font-size: 1.2rem; border-radius: 50px; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        #yesBtn { background: #ff4757; color: white; }
+        #noBtn { background: #ffffff; color: #ff4757; position: relative; }
+        .success-box { background: rgba(255, 255, 255, 0.25); padding: 25px; border-radius: 25px; backdrop-filter: blur(15px); border: 1px solid rgba(255,255,255,0.4); width: 95%; max-width: 450px; text-align: center; color: white; }
+        #timer { margin-top: 20px; font-size: 1.1rem; font-weight: bold; background: rgba(0,0,0,0.1); padding: 10px; border-radius: 10px; }
+    </style>
+</head>
+<body onclick="document.getElementById('m').play().then(() => document.getElementById('m').pause());">
+    <audio id="m" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3"></audio>
+    <audio id="v"><source src="https://www.myinstants.com/media/sounds/crowd-cheer-and-applause-9.mp3"></audio>
+    <audio id="meme"><source src="https://www.myinstants.com/media/sounds/what-the-hell-oh-my-god-no-way-meme.mp3"></audio>
+    
+    <div id="main-content" style="width: 100%; display: flex; flex-direction: column; align-items: center;">
+        <div class="name-glow">Saba ❤️</div>
+        <h1>তুমি কি আমাকে ভালোবাসো?</h1>
+        <div class="buttons-container">
+            <button id="yesBtn" onclick="celebrate()">হ্যাঁ 🥰</button>
+            <button id="noBtn" onmouseover="move()" onclick="move()">না 🙄</button>
+        </div>
+    </div>
+
+    <script>
+        function move() { 
+            document.getElementById('meme').play();
+            const b = document.getElementById('noBtn');
+            b.style.position = 'fixed';
+            b.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+            b.style.top = Math.random() * (window.innerHeight - 50) + 'px';
+        }
+        function celebrate() {
+            document.getElementById('v').play();
+            document.getElementById('m').play();
+            confetti();
+            const start = new Date(2026, 2, 23, 6, 24); 
+            document.getElementById('main-content').innerHTML = `
+                <div class="success-box">
+                    <h1 style="font-size: 2rem; margin-bottom: 20px;">আমিও তোমাকে ভালোবাসি! 💕</h1>
+                    <p>ধন্যবাদ Saba আমার জীবনের শ্রেষ্ঠ উপহার হওয়ার জন্য। তুমি আমার জীবনের সবচেয়ে সুন্দর অনুভূতি। 🌹<br>অনেক ভালোবাসি! 🌹❤️</p>
+                    <div id="timer">হিসাব করা হচ্ছে...</div>
+                </div>`;
+            setInterval(() => {
+                const diff = new Date() - start;
+                const d = Math.floor(diff / 86400000);
+                const h = Math.floor((diff / 3600000) % 24);
+                const m = Math.floor((diff / 60000) % 60);
+                const s = Math.floor((diff / 1000) % 60);
+                document.getElementById('timer').innerHTML = "আমরা একসাথে আছি: <br>" + d + " দিন : " + h + " ঘণ্টা : " + m + " মিনিট : " + s + " সেকেন্ড";
+            }, 1000);
+        }
+    </script>
+</body>
+</html>
